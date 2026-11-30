@@ -9,7 +9,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-  <script type="module" src="https://js.arcgis.com/5.2/embeddable-components/"></script>
   <style>
 /* ---------- Design tokens ---------- */
 :root {
@@ -101,25 +100,8 @@ a:hover { color: var(--signal); }
 .status { font-size: .95rem; font-weight: 600; white-space: nowrap; }
 .status.live a { color: var(--bay-dark); }
 .status.soon { color: var(--ink-soft); font-weight: 500; }
-.history-map { padding: 0 0 1.75rem; }
-.history-map-heading {
-  display: flex; align-items: baseline; justify-content: space-between;
-  gap: 1rem; margin-bottom: 1rem;
-}
-.history-map-heading h2 {
-  font-family: var(--serif); font-size: 1.6rem; font-weight: 600;
-  margin: 0; line-height: 1.2;
-}
-.history-map-heading p { margin: 0; color: var(--ink-soft); }
-.gis-map {
-  width: 100%; height: 600px; display: block;
-  border: 1px solid var(--rule); border-radius: 4px; background: var(--paper);
-}
-.map-fallback { margin: .75rem 0 0; font-size: .95rem; }
 @media (max-width: 760px) {
   .section-row { grid-template-columns: 1fr; gap: .5rem; }
-  .history-map-heading { align-items: flex-start; flex-direction: column; gap: .35rem; }
-  .gis-map { height: 460px; }
 }
 
 .emergency {
@@ -278,7 +260,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 1rem; }
     <a class="site-title" href="index.html">Opioids in San Francisco</a>
     <nav class="site-nav" aria-label="Main">
       <a href="#services">Find services</a>
-      <a href="#more">History and more</a>
+      <a href="history.html">History and more</a>
     </nav>
   </header>
 
@@ -339,35 +321,6 @@ html { scroll-behavior: smooth; scroll-padding-top: 1rem; }
       </div>
     </section>
 
-    <section class="sections" id="more" aria-label="More on this site">
-      <div class="history-map">
-        <div class="history-map-heading">
-          <h2>History</h2>
-          <p>How the opioid epidemic has affected San Francisco and its neighborhoods over time.
-          In this map, you can see the different areas that have been affected by the opioid epidemic.
-          These findings were developed with the help of UCSF x JHU's 'Industry Documents Library.' The San Francisco x Walgreens Litigation are where these findings are from. placeholder blurb btw</p>
-        </div>
-        <arcgis-embedded-map
-          class="gis-map"
-          id="history-gis-map"
-          item-id="7fdf05770b284ee5aff766f17979367b"
-          theme="light"
-          time-bar-enabled
-          center="-122.41301956000487,37.765267439405555"
-          scale="72223.819286"
-          portal-url="https://cal.maps.arcgis.com"
-        ></arcgis-embedded-map>
-        <p class="map-fallback">
-          <a href="https://cal.maps.arcgis.com/apps/mapviewer/index.html?webmap=7fdf05770b284ee5aff766f17979367b" target="_blank" rel="noopener noreferrer">Open the GIS map in a new tab</a>
-        </p>
-      </div>
-      <div class="section-row">
-        <h2>More to come</h2>
-        <p>A third section is planned.</p>
-        <span class="status soon">Coming soon</span>
-      </div>
-    </section>
-
     <div class="emergency">
       <p><strong>If someone may be overdosing, call 911.</strong></p>
     </div>
@@ -381,7 +334,6 @@ html { scroll-behavior: smooth; scroll-padding-top: 1rem; }
   </footer>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <script src="https://js.arcgis.com/4.32/"></script>
   <script>
 // The standardized list of service types. The map's filters are built from this list.
 // To add a service type: add it to a group below, then use the exact same name in data/services.js.

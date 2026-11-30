@@ -2,7 +2,8 @@
 
 Static website (no build step). Pages:
 
-- `index.html` – landing page with a preview map and an address search
+- `index.html` – landing page with the services map and an address search
+- `history.html` – History and More page with the interactive GIS map
 - `map.html` – full services map with filters and "find services near me"
 
 ## Files
