@@ -100,8 +100,25 @@ a:hover { color: var(--signal); }
 .status { font-size: .95rem; font-weight: 600; white-space: nowrap; }
 .status.live a { color: var(--bay-dark); }
 .status.soon { color: var(--ink-soft); font-weight: 500; }
+.history-map { padding: 0 0 1.75rem; }
+.history-map-heading {
+  display: flex; align-items: baseline; justify-content: space-between;
+  gap: 1rem; margin-bottom: 1rem;
+}
+.history-map-heading h2 {
+  font-family: var(--serif); font-size: 1.6rem; font-weight: 600;
+  margin: 0; line-height: 1.2;
+}
+.history-map-heading p { margin: 0; color: var(--ink-soft); }
+.gis-map {
+  width: 100%; height: 620px; display: block;
+  border: 1px solid var(--rule); border-radius: 4px; background: var(--paper);
+}
+.map-fallback { margin: .75rem 0 0; font-size: .95rem; }
 @media (max-width: 760px) {
   .section-row { grid-template-columns: 1fr; gap: .5rem; }
+  .history-map-heading { align-items: flex-start; flex-direction: column; gap: .35rem; }
+  .gis-map { height: 460px; }
 }
 
 .emergency {
@@ -322,10 +339,21 @@ html { scroll-behavior: smooth; scroll-padding-top: 1rem; }
     </section>
 
     <section class="sections" id="more" aria-label="More on this site">
-      <div class="section-row">
-        <h2>History</h2>
-        <p>How the opioid epidemic has affected San Francisco and its neighborhoods over time.</p>
-        <span class="status soon">In progress</span>
+      <div class="history-map">
+        <div class="history-map-heading">
+          <h2>History</h2>
+          <p>How the opioid epidemic has affected San Francisco and its neighborhoods over time.</p>
+        </div>
+        <iframe
+          class="gis-map"
+          title="San Francisco opioid epidemic history map"
+          src="https://cal.maps.arcgis.com/apps/Embed/index.html?webmap=69c86c5a229b4ac184a45edea7d86a58&amp;disable_scroll=true&amp;theme=light"
+          loading="lazy"
+          allowfullscreen
+        ></iframe>
+        <p class="map-fallback">
+          <a href="https://arcg.is/e4byu2" target="_blank" rel="noopener noreferrer">Open the GIS map in a new tab</a>
+        </p>
       </div>
       <div class="section-row">
         <h2>More to come</h2>
