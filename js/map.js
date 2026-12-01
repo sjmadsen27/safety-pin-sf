@@ -145,7 +145,7 @@ function popupContent(s, dist) {
 function makeMarker(s, dist) {
   const m = L.circleMarker([s.lat, s.lng], {
     radius: 10, weight: 2, color: "#ffffff",
-    fillColor: "#1e6f7c", fillOpacity: 0.95,
+    fillColor: "#333333", fillOpacity: 0.95,
   });
   m.bindPopup(popupContent(s, dist));
   m.bindTooltip(s.name);
@@ -158,7 +158,7 @@ function setActive(id) {
     b.classList.toggle("active", Number(b.dataset.id) === id);
   });
   markersById.forEach((m, mid) => {
-    m.setStyle({ fillColor: mid === id ? "#c8442b" : "#1e6f7c" });
+    m.setStyle({ fillColor: mid === id ? "#b3382c" : "#333333" });
     if (mid === id) m.bringToFront();
   });
 }
@@ -225,7 +225,7 @@ function setOrigin(o, description) {
   state.origin = o;
   originLayer.clearLayers();
   const dot = L.circleMarker([o.lat, o.lng], {
-    radius: 9, weight: 3, color: "#ffffff", fillColor: "#13222f", fillOpacity: 1,
+    radius: 9, weight: 4, color: "#111111", fillColor: "#ffffff", fillOpacity: 1,
   }).bindTooltip("Your location", { permanent: false });
   originLayer.addLayer(dot);
 
