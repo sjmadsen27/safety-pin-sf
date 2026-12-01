@@ -1,5 +1,7 @@
-// Services map. Data: data/services.js (SERVICES) and data/service-types.js (SERVICE_GROUPS).
-// Address lookup and distance helpers: js/geocode.js.
+if (typeof SERVICES === "undefined" || typeof SERVICE_GROUPS === "undefined") {
+  document.getElementById("count").textContent = "The location data didn't load. Check that data/services.js and data/service-types.js exist.";
+  throw new Error("Missing data: SERVICES or SERVICE_GROUPS is not defined");
+}
 
 const UNSPECIFIED = "Not yet categorized";
 const SF_CENTER = [37.7749, -122.4194];
@@ -258,6 +260,7 @@ async function searchAddress(query) {
     const short = result.label.split(",").slice(0, 3).join(",");
     setOrigin(result, short);
   } catch (err) {
+    console.error(err);
     setStatus("The address lookup isn't working right now. Please try again in a moment.");
   }
 }
