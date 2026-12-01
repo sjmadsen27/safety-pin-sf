@@ -1,7 +1,4 @@
-// Edit this file to add or update locations.
-// Each entry needs: name, address, services, lat, lng. Optional: note (shown in the popup), approx.
-// services must use the exact names from data/service-types.js. Use an empty list if not known yet.
-// approx: true shows a note that the map pin is approximate. Remove it once you've confirmed the coordinates.
+
 const SERVICES = [
   {
     "id": 1,
