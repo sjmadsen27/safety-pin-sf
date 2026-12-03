@@ -18,6 +18,16 @@
     .history-map-heading h1 { font-family: var(--serif); font-size: clamp(2rem, 5vw, 3rem); line-height: 1.1; margin: 0 0 .75rem; }
     .history-map-heading p { color: var(--ink-soft); max-width: 70ch; margin: 0; }
     .map-fallback { margin: .75rem 0 2rem; font-size: .95rem; }
+
+    /* Story text and photos under the map */
+    .story-block { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: clamp(1.25rem, 3vw, 2.5rem); align-items: start; padding: 2rem 0; border-top: 1px solid var(--rule); }
+    .story-block figure { margin: 0; }
+    .story-block img { display: block; max-width: 100%; height: auto; border-radius: 4px; }
+    .story-block figcaption { margin-top: .4rem; font-size: .88rem; font-style: italic; color: var(--ink-soft); }
+    .story-block p, .story-text p { margin: 0 0 1rem; font-family: var(--serif); font-size: 1.15rem; line-height: 1.65; max-width: 65ch; }
+    .story-block p:last-child, .story-text p:last-child { margin-bottom: 0; }
+    .story-text { padding: 2rem 0; border-top: 1px solid var(--rule); margin-bottom: 1rem; }
+    @media (max-width: 760px) { .story-block { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -54,6 +64,30 @@
           <a href="https://cal.maps.arcgis.com/apps/mapviewer/index.html?webmap=7fdf05770b284ee5aff766f17979367b" target="_blank" rel="noopener noreferrer">Open the GIS map in a new tab</a>
         </p>
       </div>
+
+      <div class="history-story">
+        <div class="story-block">
+          <figure>
+            <img src="images/walgreens-storefront.jpg" width="585" height="390" loading="lazy" alt="Two people walking out of the entrance of a Walgreens store in San Francisco.">
+            <figcaption>Source: Newsweek</figcaption>
+          </figure>
+          <p>San Francisco’s opioid crisis can trace itself back to the 1990s, when opioid painkillers were advertised heavily by pharmaceutical companies, including retailers, causing widespread overprescription. A federal court found Walgreens liable for dispensing suspicious opioid prescriptions without adequate oversight. The court identified organizational failures, including insufficient staffing and time for pharmacists to conduct due diligence, as contributing factors resulting in a $230 USD million settlement (Source: San Francisco City Attorney).</p>
+        </div>
+
+        <div class="story-block">
+          <figure>
+            <img src="images/pills-in-hand.jpg" width="263" height="190" loading="lazy" alt="A hand holding several small white pills while a knife blade points at them.">
+            <figcaption>Source: PBS</figcaption>
+          </figure>
+          <p>Prescription opioids have been a major contributor to the U.S. overdose crisis. The crisis has unfolded through overlapping waves, beginning with prescription opioids in the 1990s, followed by heroin around 2010 and illicitly manufactured fentanyl, an opioid about 50 times more potent than heroin, beginning around 2013. More recently, a fourth wave has been characterized by complex polysubstance use and adulterated drug supplies (Friedman &amp; Shover, 2023). Across these overlapping waves, overdose mortality has reached an unprecedented scale. Between 1999 and 2024, 806,765 opioid overdose deaths were recorded among U.S. adults (Ahmed et al., 2026).</p>
+        </div>
+
+        <div class="story-text">
+          <p>These overdoses have disproportionately affected San Francisco’s marginalized populations. Based on 2025 data from the Office of the Chief Medical Examiner, the overdose death rate among Black San Franciscans was 347 per 100,000 residents, about 4.6 times the citywide rate of 75 per 100,000 and roughly four times the rate for white (80 per 100,000) and Hispanic (88 per 100,000) residents. This harm is also concentrated by place, because as of October 2026, more than 40% of San Francisco’s deaths occur in the Tenderloin and South of Market neighborhoods alone (Source: San Francisco Chronicle).</p>
+          <p>Populations most impacted by this epidemic have relied on the services offered by community clinics for decades. These community care centers often depend heavily on local budgets and grants, which have been gutted in the past 18 months. As a result, services have been reduced at the very least, and at the very worst clinics have closed all together.</p>
+        </div>
+      </div>
+
       <div class="section-row">
         <h2>More to come</h2>
         <p>A third section is planned.</p>
