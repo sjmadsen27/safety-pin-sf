@@ -225,16 +225,17 @@ html { scroll-behavior: smooth; scroll-padding-top: 1rem; }
 .services h2 { font-family: var(--serif); font-size: clamp(1.7rem, 3.5vw, 2.3rem); line-height: 1.15; margin: 0 0 .5rem; }
 .services-intro { margin: 0 0 1.5rem; color: var(--ink-soft); max-width: 62ch; }
 .services .map-layout {
-  flex: none; height: 720px; min-height: 0;
+  flex: none; height: auto; min-height: 720px;
   border: 1px solid var(--rule); border-radius: 4px; overflow: hidden; background: var(--paper);
 }
-.services .panel { height: 100%; }
+.services .panel { height: auto; min-height: 720px; }
 .services .panel-top { max-height: none; overflow: visible; flex-shrink: 0; }
-.services #map { height: 100%; }
+.services #map { height: 100%; min-height: 720px; }
+.services .results { flex: 0 1 auto; max-height: 360px; }
 @media (max-width: 860px) {
-  .services .map-layout { height: auto; grid-template-columns: 1fr; grid-template-rows: 420px auto; }
-  .services #map { height: 420px; order: -1; }
-  .services .panel { height: auto; }
+  .services .map-layout { height: auto; min-height: 0; grid-template-columns: 1fr; grid-template-rows: 420px auto; }
+  .services #map { height: 420px; min-height: 0; order: -1; }
+  .services .panel { height: auto; min-height: 0; }
   .services .results { max-height: 60vh; }
 }
 
