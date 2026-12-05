@@ -72,11 +72,15 @@
               <dl id="glossary-list"></dl>
             </details>
           </div>
-          <div class="result-count" id="count" aria-live="polite"></div>
-          <ul class="results" id="results"></ul>
         </aside>
 
-        <div id="map" role="region" aria-label="Map of services"></div>
+        <div class="services-map">
+          <div id="map" role="region" aria-label="Map of services"></div>
+          <section class="service-results" aria-label="Service locations">
+            <div class="result-count" id="count" aria-live="polite"></div>
+            <ul class="results" id="results" tabindex="0" aria-label="Location results; scroll horizontally to view more"></ul>
+          </section>
+        </div>
       </div>
     </section>
 
