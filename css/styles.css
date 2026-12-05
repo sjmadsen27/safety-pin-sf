@@ -226,16 +226,27 @@ html { scroll-behavior: smooth; scroll-padding-top: 1rem; }
 .services-intro { margin: 0 0 1.5rem; color: var(--ink-soft); max-width: 62ch; }
 .services .map-layout {
   flex: none; height: auto; min-height: 720px;
+  grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr);
   border: 1px solid var(--rule); border-radius: 4px; overflow: hidden; background: var(--paper);
 }
-.services .panel { height: auto; min-height: 720px; }
-.services .panel-top { max-height: none; overflow: visible; flex-shrink: 0; }
+.services .panel {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr); height: auto; min-height: 720px;
+}
+.services .panel-top {
+  grid-column: 1; grid-row: 1 / span 2; max-height: none; overflow: visible;
+  border-right: 1px solid var(--rule); border-bottom: 0;
+}
+.services .result-count { grid-column: 2; grid-row: 1; }
 .services #map { height: 100%; min-height: 720px; }
-.services .results { flex: 0 1 auto; max-height: 360px; }
-@media (max-width: 860px) {
+.services .results { grid-column: 2; grid-row: 2; min-height: 0; max-height: none; }
+@media (max-width: 1100px) {
   .services .map-layout { height: auto; min-height: 0; grid-template-columns: 1fr; grid-template-rows: 420px auto; }
   .services #map { height: 420px; min-height: 0; order: -1; }
-  .services .panel { height: auto; min-height: 0; }
+  .services .panel {
+    display: flex; flex-direction: column; height: auto; min-height: 0;
+  }
+  .services .panel-top { border-right: 0; border-bottom: 1px solid var(--rule); }
   .services .results { max-height: 60vh; }
 }
 
