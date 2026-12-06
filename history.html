@@ -10,6 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
+  <script type="module" src="https://js.arcgis.com/5.2/embeddable-components/"></script>
   <style>
     .gis-map { display: block; width: 100%; height: min(75vh, 800px); min-height: 480px; border: 1px solid var(--rule); border-radius: 4px; }
     .history-map-heading { margin-bottom: 1.5rem; }
@@ -48,12 +49,17 @@
           These findings were developed with the help of UC San Francisco and John Hopkin University's Industry Documents Library,
             found <a href="https://www.industrydocuments.ucsf.edu/home/">here</a>.</p>
         </div>
-        <iframe
+        <arcgis-embedded-map
           class="gis-map"
-          src="https://cal.maps.arcgis.com/apps/instant/basic/index.html?appid=43792135a60a4e6383873b646a0a82f3"
-          title="San Francisco opioid epidemic history map"
-          allowfullscreen
-        >iFrames are not supported on this page.</iframe>
+          id="history-gis-map"
+          item-id="7fdf05770b284ee5aff766f17979367b"
+          theme="light"
+          time-bar-enabled
+          scroll-enabled
+          center="-122.41301956000487,37.765267439405555"
+          scale="72223.819286"
+          portal-url="https://cal.maps.arcgis.com"
+        ></arcgis-embedded-map>
       </div>
 
       <div class="history-story">
